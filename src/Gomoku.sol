@@ -268,6 +268,8 @@ contract Gomoku {
         if (msg.sender != game.player1 && msg.sender != game.player2) {
             revert NotPlayer();
         }
+        // Minor validator timestamp drift is acceptable for the 30–1800 second game timeout window.
+        // forge-lint: disable-next-line(block-timestamp)
         if (block.timestamp < game.lastMoveTimestamp + game.timeoutDuration) {
             revert NotTimedOut();
         }
@@ -387,6 +389,8 @@ contract Gomoku {
         int256 curY = int256(uint256(y)) + dy;
 
         while (curX >= 0 && curX < 15 && curY >= 0 && curY < 15) {
+            // The loop condition proves both coordinates are non-negative and less than 15.
+            // forge-lint: disable-next-line(unsafe-typecast)
             if (board[uint256(curY) * 15 + uint256(curX)] != stone) break;
             count++;
             if (count >= 4) break;

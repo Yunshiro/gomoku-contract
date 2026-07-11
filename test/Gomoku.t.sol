@@ -94,8 +94,7 @@ contract GomokuTest is Test {
             Gomoku.GameStatus status,
             address currentTurn,
             uint256 moveCount,
-            address winner,
-            uint256 lastMoveTimestamp,
+            address winner,,
             uint256 timeoutDuration
         ) = gomoku.getGameSummary(gameId);
 
@@ -1491,7 +1490,7 @@ contract GomokuTest is Test {
         assertEq(winner, player1);
     }
 
-    function test_Constructor_SetsDefaults() public {
+    function test_Constructor_SetsDefaults() public view {
         assertEq(gomoku.platformFeeBps(), 100); // 1%
         assertEq(gomoku.platformFeeRecipient(), feeRecipient);
         assertEq(gomoku.owner(), address(this));
